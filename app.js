@@ -273,6 +273,12 @@ async function setEmotion(emotion) {
   const result = await callEndpoint('POST', '/attract/set', { gif: emotion });
 }
 
+const PROMO_VIDEO_URL = 'https://storage-patiodriver.s3.amazonaws.com/1795811589471-367870.mp4';
+
+async function playVideo(url = PROMO_VIDEO_URL) {
+  return callEndpoint('POST', '/video/play', { url });
+}
+
 
 async function callEndpoint(method, path, body = null, localAudioFile = null) {
   const endpointPath = String(path).split('?')[0];
