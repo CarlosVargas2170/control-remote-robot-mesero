@@ -279,6 +279,13 @@ async function playVideo(url = PROMO_VIDEO_URL) {
   return callEndpoint('POST', '/video/play', { url });
 }
 
+const PROMO_IMAGE_URL = 'https://storage-patiodriver.s3.amazonaws.com/1795811654348-716316.png';
+
+/** Muestra una imagen fija en la pantalla de atraccion (queda como un GIF). */
+async function showImage(url = PROMO_IMAGE_URL) {
+  return callEndpoint('POST', '/attract/set', { gif: 'promo', url });
+}
+
 
 async function callEndpoint(method, path, body = null, localAudioFile = null) {
   const endpointPath = String(path).split('?')[0];
